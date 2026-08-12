@@ -273,8 +273,8 @@ services/api/.venv/bin/python scripts/smoke_test.py
 感谢所有为 YYAbroad 提交代码、问题反馈、产品建议和文档改进的贡献者。
 
 <p align="center">
-  <a href="https://github.com/yuanyu/YYAbroad/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=yuanyu/YYAbroad" alt="YYAbroad contributors" />
+  <a href="https://github.com/limouren2000/YYAbroad/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=limouren2000/YYAbroad" alt="YYAbroad contributors" />
   </a>
 </p>
 
