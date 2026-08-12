@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">YYAbroad</h1>
-e
+
 <p align="center">
   <strong>面向留学场景的开放式 Agent：理解目标，调用工具，处理材料，持续完成任务。</strong>
 </p>
