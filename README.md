@@ -2,7 +2,7 @@
 
 > 助力每一个梦想 🚀 —— 一个面向实践的 AI Agent 学习项目
 
-FastAgent 是一个**面向实践**的 AI Agent 学习项目，欢迎通过示例、文档和练习共同完善它。无论你是刚接触智能体的新手，还是想深入工程落地的开发者，都能在这里找到从概念到实践的学习路径。
+FastAgent 是一个**面向实践**的 AI Agent 学习项目，欢迎通过示例、文档和练习共同完善它。无论你是刚接触智能体的新手，还是想深入工程落地的开发者，都能在这里找到从概念到实践的学习路径。这个项目非常棒！
 
 ## ✨ 项目亮点
 
@@ -12,6 +12,7 @@ FastAgent 是一个**面向实践**的 AI Agent 学习项目，欢迎通过示�
 - **跨工具工作流规范**：一套通用的 10 步闭环工作流程 Skill，兼容 WorkBuddy / Claude Code / Codex / Cursor。
 - **社区共建**：欢迎通过 Issue 和 Pull Request 一起完善这个学习项目。
 
+### 安装依赖
 
 ```bash
 pip install -r requirements.txt
@@ -77,7 +78,7 @@ print(tracer.to_json())  # 导出 JSON
 
 ## 📁 目录结构
 
-```
+```text
 FastAgent/
 ├── fastagent/                         # Agent、Memory、Skill 与内置工具等核心代码
 │   └── tools/                         # Calculator、Clock、文件读写等内置 Skill
@@ -87,6 +88,7 @@ FastAgent/
 ├── docs/                              # 技术文档、快速开始与工程实践说明
 ├── evals/                             # 示例评测任务数据
 ├── tests/                             # 单元测试与回归测试
+├── my_skills/                         # 可复用的 Agent Skills 集合（音视频、PCAP、PDF 等）
 ├── 工作流程规范/                       # 跨工具工作流 Skill
 ├── AI_Agent.md                        # AI Agent 科普指南
 ├── PYTHON知识点与练习网站              # Python 在线练习入口
@@ -123,6 +125,23 @@ FastAgent/
 4. **落地**：参考 [AI Agent 工程落地与验收清单](docs/agent-engineering-checklist.md)，把 Demo 推进到可验收实现。
 5. **提效**：使用 [工作流程规范](工作流程规范/README.md)，用结构化流程规划、执行和检查复杂任务。
 
+
+# FastAgent
+
+## 项目亮点
+
+- 支持多种 Agent 工作流
+- 提供示例代码
+- 包含评估和追踪功能
+
+## 目录结构
+
+- `fastagent/` 核心代码
+- `examples/` 示例
+- `docs/` 文档
+- `tests/` 测试
+
+
 ## 🤝 参与贡献
 
 欢迎提交 Issue 或 Pull Request！提交前请先阅读[贡献指南](CONTRIBUTING.md)。
@@ -138,3 +157,105 @@ FastAgent/
 ---
 
 **FastAgent —— 助力每一个梦想，一起把 AI Agent 学明白、用起来。**
+
+```
+## 🚀 快速开始
+
+### 1. 克隆项目
+
+```bash
+git clone https://github.com/limouren2000/FastAgent.git
+cd FastAgent
+```
+
+### 2. 安装依赖
+
+建议使用 Python 虚拟环境：
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. 运行第一个 FastAgent 示例
+
+```
+python3 examples/hello_fastagent.py
+```
+
+预期输出：
+
+```
+Hello, FastAgent! Welcome to FastAgent.
+```
+
+### 4. 尝试 Calculator Agent
+
+运行一个更完整的 Agent 示例：
+
+```
+python3 examples/calculator_agent.py
+```
+
+通过这个示例可以进一步了解 Agent 的基本调用流程。
+
+### 5. 运行测试
+
+在修改代码或提交 Pull Request 前，可以运行：
+
+```
+python3 -m pytest
+```
+
+确保已有功能能够正常工作。
+
+### 6. 尝试执行追踪
+
+FastAgent 提供了轻量级的 AgentTracer，可以查看 Agent 执行过程中的步骤和耗时：
+
+```
+python -X utf8 examples/tracer_demo.py
+```
+
+建议第一次接触项目时按照：
+
+```
+Hello FastAgent → Calculator Agent → AgentTracer
+```
+
+的顺序运行示例，再继续阅读项目中的其他技术文档。
+
+```
+注意 Markdown 里有嵌套代码块，你在实际编辑时正常写即可。
+
+这个改动的好处是：**不是瞎加文字，而是在整理现有 README 的新手使用流程。**
+
+---
+
+## 4. 看看你改了什么
+
+改完保存：
+
+```bash
+git status
+```
+
+然后：
+
+```
+git diff README.md
+```
+
+你应该能看到类似：
+
+```
++ ### 1. 克隆项目
++
++ git clone ...
++
++ ### 2. 安装依赖
+...
+```
+
+确认没有误删内容。

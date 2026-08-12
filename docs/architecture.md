@@ -19,7 +19,7 @@ Agent = Memory（记忆） + SkillRegistry（工具调度） + think()（决策�
 | `skill` | `fastagent/skill.py` | `Skill` 抽象基类（工具）与 `SkillRegistry`（注册 + 路由调度） |
 | `memory` | `fastagent/memory.py` | `Memory` 抽象基类与 `InMemoryMemory`（进程内、支持滑动窗口截断） |
 | `agent` | `fastagent/agent.py` | `Agent` 抽象基类，实现"感知 → 决策 → 执行 → 反思"的循环 |
-| `tools` | `fastagent/tools/` | 内置 Skill 示例：`CalculatorSkill`、`ClockSkill`、`ReadFileSkill`、`WriteFileSkill` |
+| `tools` | `fastagent/tools/` | 内置 Skill 示例：`CalculatorSkill`、`ClockSkill`、`ReadFileSkill`、`WriteFileSkill`、`AppendFileSkill`、`ListDirSkill` |
 
 ## 核心流程
 
