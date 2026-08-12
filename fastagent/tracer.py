@@ -181,13 +181,19 @@ class AgentTracer:
 
     def print_tree(self) -> None:
         """在控制台打印彩色追踪树。"""
-        root_dur = self._root.duration_ms
+        children = self._root.children
+        root_dur = (
+            (children[-1]._end - children[0]._start) * 1000 if children else 0.0
+        )
         header = f"\n{_color('AgentTracer 追踪报告', 'bold')}  "
         header += _color(f"(总耗时 {root_dur:.0f}ms)", "dim")
         header += "\n" + "─" * 50
         print(header)
-        for i, child in enumerate(self._root.children):
-            child._render_tree([], "", i == len(self._root.children) - 1)
+        lines: List[str] = []
+        for i, child in enumerate(children):
+            child._render_tree(lines, "", i == len(children) - 1)
+        if lines:
+            print("\n".join(lines))
         print("─" * 50)
 
     def to_dict(self) -> Dict[str, Any]:

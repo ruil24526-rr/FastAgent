@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from fastagent import AgentTracer
 from fastagent_trace import TraceEvent, TraceRecorder, TraceValidationError
@@ -77,6 +80,45 @@ class TraceRecorderTests(unittest.TestCase):
 
         self.assertEqual(len(lines), 2)
         self.assertEqual([json.loads(line)["step_id"] for line in lines], ["first", "second"])
+
+
+class AgentTracerOutputTests(unittest.TestCase):
+    def test_print_tree_renders_nested_spans_metadata_and_total_duration(self) -> None:
+        tracer = AgentTracer(name="output")
+        with patch(
+            "fastagent.tracer.time.perf_counter",
+            side_effect=[1.0, 1.1, 1.2, 1.5, 2.0, 2.25],
+        ):
+            with tracer.span("outer", metadata={"model": "test"}):
+                with tracer.span("inner"):
+                    pass
+            with tracer.span("final"):
+                pass
+
+        output = io.StringIO()
+        with redirect_stdout(output):
+            tracer.print_tree()
+
+        rendered = output.getvalue()
+        self.assertIn("AgentTracer 追踪报告", rendered)
+        self.assertIn("总耗时 1250ms", rendered)
+        self.assertIn("├── \033[36mouter", rendered)
+        self.assertIn("│   └── \033[36minner", rendered)
+        self.assertIn("└── \033[36mfinal", rendered)
+        self.assertIn("model=test", rendered)
+
+    def test_print_tree_handles_empty_tracer(self) -> None:
+        tracer = AgentTracer(name="empty")
+
+        output = io.StringIO()
+        with redirect_stdout(output):
+            tracer.print_tree()
+
+        rendered = output.getvalue()
+        self.assertIn("AgentTracer 追踪报告", rendered)
+        self.assertIn("总耗时 0ms", rendered)
+        self.assertEqual(rendered.count("─" * 50), 2)
+        self.assertNotIn("└──", rendered)
 
 
 class AgentTracerStatsTests(unittest.TestCase):
