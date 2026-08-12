@@ -62,3 +62,6 @@ async def test_agent_stops_after_max_steps():
     reply = await agent.run("测试")
 
     assert "最大执行步数" in reply
+    last_message = agent.memory.history()[-1]
+    assert last_message.role == Role.ASSISTANT
+    assert last_message.content == reply
