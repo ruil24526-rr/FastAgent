@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">YYAbroad</h1>
-
+e
 <p align="center">
   <strong>面向留学场景的开放式 Agent：理解目标，调用工具，处理材料，持续完成任务。</strong>
 </p>
@@ -49,12 +49,19 @@ YYAbroad 是元屿（YUANYU）旗下的开源 Agent。它不是只会聊天的�
 
 ## 🚀 一分钟启动
 
-前置条件：已安装 Docker Desktop 与 Docker Compose。
+### 前置条件
+
+开始前请确保已经安装：
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Docker Compose（Docker Desktop 已默认包含）
+
+### 1. 创建环境变量文件
+
+Linux / macOS：
 
 ```bash
 cp .env.example .env
-docker compose up --build
-```
 
 启动完成后：
 
