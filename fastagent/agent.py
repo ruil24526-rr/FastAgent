@@ -54,4 +54,6 @@ class Agent(ABC):
             )
             self.memory.add(tool_message)
 
-        return "已达到最大执行步数，未能得出最终结果。"
+        reply = "已达到最大执行步数，未能得出最终结果。"
+        self.memory.add(Message(role=Role.ASSISTANT, content=reply))
+        return reply
