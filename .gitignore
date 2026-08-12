@@ -34,3 +34,6 @@ data/uploads/*
 !data/uploads/.gitkeep
 output/
 tmp/
+
+# Internal planning and engineering documents
+docs/*.md

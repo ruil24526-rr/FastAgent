@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="P0" src="https://img.shields.io/badge/status-P0%20ready-163528?style=for-the-badge" />
+  <img alt="Status" src="https://img.shields.io/badge/status-early%20access-163528?style=for-the-badge" />
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Agent%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
@@ -45,7 +45,7 @@ YYAbroad 是元屿（YUANYU）旗下的开源 Agent。它不是只会聊天的�
 | 了解大模型、Skills、Memory、MCP | [查看 Agent 内核](#-agent-内核) |
 | 不配置 API Key 先跑起来 | 使用内置的确定性本地 Agent 模式 |
 | 接入真实大模型 | 配置阿里云百炼或 OpenAI 兼容 Provider |
-| 了解后续 Agent 能力建设 | 查看 [P1 迭代方向](docs/P1_ITERATION_DIRECTION.md) |
+| 了解后续 Agent 能力建设 | 查看 Roadmap |
 
 ## 🚀 一分钟启动
 
@@ -139,7 +139,7 @@ flowchart TB
     TR --> D[文档解析与导出]
 ```
 
-| 能力 | P0 实现 |
+| 能力 | 当前实现 |
 | --- | --- |
 | **Harness / Loop Engineering** | 限制最大步骤、工具调用数、超时与重试；把规划、执行、观察和输出串成可控循环 |
 | **Planning** | 根据目标和选中的 Skill 生成显式执行计划，并通过 SSE 向前端展示进度 |
@@ -197,7 +197,7 @@ YYAbroad/
 │   ├── app/services/         # 项目核验、材料生成、文档导出
 │   └── tests/                # API、Agent、Provider 与安全边界测试
 ├── scripts/                  # 演示数据、评测和 HTTP 冒烟测试
-├── docs/                     # PRD、P0 / P1 方案与验收报告
+├── docs/assets/              # README 与产品展示图片
 ├── docker-compose.yml
 └── Makefile
 ```
@@ -241,7 +241,7 @@ services/api/.venv/bin/python scripts/smoke_test.py
 - CV / PS 只使用学生确认的真实经历，禁止补造课程、奖项和量化结果。
 - 项目材料和生成稿按项目、类型、版本独立管理。
 - 提交申请、付款、发送邮件等外部写操作必须经过用户确认。
-- P0 默认 `AUTH_ENABLED=false`，适合单人本地或受信环境；公网多用户认证与租户隔离将在 P1 完成。
+- 默认 `AUTH_ENABLED=false`，适合单人本地或受信环境；公网多用户认证与租户隔离仍在建设中。
 
 ## 🗺️ Roadmap
 
@@ -257,14 +257,6 @@ services/api/.venv/bin/python scripts/smoke_test.py
 - [ ] Gmail / Outlook 邮箱监控、邮件分类与截止日期联动
 - [ ] 推荐信、成绩单、作品集等材料的项目级深度检查
 - [ ] 生产级 MCP Server / Client 与更多官方数据工具
-
-## 📚 产品文档
-
-- [产品需求文档（PRD）](docs/PRD.md)
-- [P0 迭代方向：材料理解与申请执行](docs/P0_ITERATION_DIRECTION.md)
-- [P0 技术方案](docs/P0_TECHNICAL_DESIGN.md)
-- [P0 验收报告](docs/P0_ACCEPTANCE_REPORT.md)
-- [P1 迭代方向：智能材料适配与申请执行](docs/P1_ITERATION_DIRECTION.md)
 
 ---
 
