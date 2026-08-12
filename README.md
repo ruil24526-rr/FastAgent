@@ -2,37 +2,57 @@
 
 > 助力每一个梦想 🚀 —— 一个面向实践的 AI Agent 学习项目
 
-FastAgent 是一个**面向实践**的 AI Agent 学习项目，欢迎通过示例、文档和练习共同完善它。无论你是刚接触智能体的新手，还是想深入工程落地的开发者，都能在这里找到从概念到实践的学习路径。这个项目非常棒！
+FastAgent 是一个**面向实践**的 AI Agent 学习项目，通过示例、文档、练习与工程工具，帮助学习者逐步理解并实践 AI Agent。
+
+无论你是刚接触智能体的新手，还是希望进一步了解 Agent 工程化落地的开发者，都可以在这里找到一条从**概念学习 → 示例运行 → 工程实践 → 评测与追踪**的学习路径。
 
 ## ✨ 项目亮点
 
-- **从概念到实践**：从 AI Agent 科普，到 Harness 调度层，再到工程落地验收，一条完整的学习链路。
-- **可运行的示例**：开箱即用的 Python 示例，快速体验 FastAgent。
-- **在线练习入口**：基于 COZE 打造的 Python 知识点与练习网站，点击即练。
-- **跨工具工作流规范**：一套通用的 10 步闭环工作流程 Skill，兼容 WorkBuddy / Claude Code / Codex / Cursor。
-- **社区共建**：欢迎通过 Issue 和 Pull Request 一起完善这个学习项目。
+* **从概念到实践**：从 AI Agent 基础知识、Harness 调度层，到工程落地与验收，形成完整学习链路。
+* **可运行的示例**：提供多个 Python 示例，帮助快速体验 Agent 的基本工作流程。
+* **在线练习入口**：提供 Python 知识点与练习入口，方便边学边练。
+* **评测与追踪能力**：包含 Agent 评测模块和执行追踪工具，帮助分析 Agent 的执行效果与性能。
+* **跨工具工作流规范**：提供结构化工作流程 Skill，可配合 WorkBuddy、Claude Code、Codex、Cursor 等工具使用。
+* **社区共建**：欢迎通过 Issue 和 Pull Request 一起完善项目。
 
-### 安装依赖
+---
+
+## 🚀 快速开始
+
+### 1. 克隆项目
+
+```bash
+git clone https://github.com/limouren2000/FastAgent.git
+cd FastAgent
+```
+
+### 2. 安装依赖
+
+建议先创建 Python 虚拟环境：
+
+```bash
+python3 -m venv .venv
+```
+
+Linux / macOS：
+
+```bash
+source .venv/bin/activate
+```
+
+Windows：
+
+```bash
+.venv\Scripts\activate
+```
+
+然后安装项目依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 运行测试
-
-```bash
-pytest
-```
-
-### 运行 Agent 示例
-
-```bash
-python examples/calculator_agent.py
-```
-
-## 快速开始
-
-运行欢迎示例：
+### 3. 运行第一个 FastAgent 示例
 
 ```bash
 python3 examples/hello_fastagent.py
@@ -44,20 +64,59 @@ python3 examples/hello_fastagent.py
 Hello, FastAgent! Welcome to FastAgent.
 ```
 
-### AgentTracer —— Agent 执行追踪
+### 4. 尝试 Calculator Agent
 
-一个零外部依赖的轻量级 Agent 执行追踪器，帮助你定位每一步的耗时瓶颈：
+运行一个更完整的 Agent 示例：
+
+```bash
+python3 examples/calculator_agent.py
+```
+
+通过这个示例可以进一步了解 Agent 的基本调用流程。
+
+### 5. 运行测试
+
+在修改代码或提交 Pull Request 前，建议运行：
+
+```bash
+python3 -m pytest
+```
+
+确保已有功能能够正常工作。
+
+### 6. 尝试执行追踪
+
+FastAgent 提供了轻量级的 AgentTracer，可用于观察 Agent 执行过程中的步骤和耗时：
 
 ```bash
 python -X utf8 examples/tracer_demo.py
 ```
 
-核心能力：
-- **嵌套步骤计时**：用 `with tracer.span("步骤名")` 自动记录执行时间
-- **树形可视化**：控制台彩色输出追踪树，一目了然
-- **JSON 导出**：一键导出结构化数据，对接 AgentOps 平台
+第一次接触项目时，建议按照下面的顺序体验：
 
-快速上手：
+```text
+Hello FastAgent
+      ↓
+Calculator Agent
+      ↓
+AgentTracer
+      ↓
+阅读工程与评测文档
+```
+
+---
+
+## 🔎 AgentTracer —— Agent 执行追踪
+
+AgentTracer 是一个轻量级的 Agent 执行追踪工具，可以帮助观察任务执行过程并定位耗时较高的步骤。
+
+核心能力：
+
+* **嵌套步骤计时**：通过 `with tracer.span("步骤名")` 记录执行时间。
+* **树形可视化**：以树形结构展示 Agent 的执行过程。
+* **JSON 导出**：可将追踪结果导出为结构化 JSON 数据。
+
+快速示例：
 
 ```python
 from fastagent import AgentTracer
@@ -70,85 +129,149 @@ with tracer.span("搜索信息", metadata={"tool": "SearchAPI"}):
     with tracer.span("解析结果"):
         ...
 
-tracer.print_tree()    # 打印彩色追踪树
-print(tracer.to_json())  # 导出 JSON
+tracer.print_tree()
+print(tracer.to_json())
 ```
 
-仓库中的 `PYTHON知识点与练习网站` 文件还提供了 Python 知识点和练习入口。
+运行完整示例：
+
+```bash
+python -X utf8 examples/tracer_demo.py
+```
+
+---
 
 ## 📁 目录结构
 
 ```text
 FastAgent/
 ├── fastagent/                         # Agent、Memory、Skill 与内置工具等核心代码
-│   └── tools/                         # Calculator、Clock、文件读写等内置 Skill
-├── fastagent_eval/                    # 评测任务运行与打分相关模块
-├── fastagent_trace/                   # Agent 执行追踪与记录相关模块
+│   └── tools/                         # Calculator、Clock、文件读写等内置工具
+├── fastagent_eval/                    # Agent 评测任务运行与打分模块
+├── fastagent_trace/                   # Agent 执行追踪与记录模块
 ├── examples/                          # 可运行的示例代码
 ├── docs/                              # 技术文档、快速开始与工程实践说明
 ├── evals/                             # 示例评测任务数据
 ├── tests/                             # 单元测试与回归测试
-├── my_skills/                         # 可复用的 Agent Skills 集合（音视频、PCAP、PDF 等）
+├── my_skills/                         # 可复用的 Agent Skills 集合
 ├── 工作流程规范/                       # 跨工具工作流 Skill
 ├── AI_Agent.md                        # AI Agent 科普指南
-├── PYTHON知识点与练习网站              # Python 在线练习入口
+├── PYTHON知识点与练习网站              # Python 学习与练习入口
 ├── AGENTS.md                          # AI 代理协作约定
-├── CONTRIBUTING.md                    # 贡献指南
+├── CONTRIBUTING.md                    # 项目贡献指南
 ├── pyproject.toml                     # Python 包与测试配置
-└── requirements.txt                   # 依赖清单
+└── requirements.txt                   # 项目依赖清单
 ```
 
-### 目录结构优化建议
+仓库中的 `PYTHON知识点与练习网站` 还提供了 Python 知识点与练习入口，可用于补充基础知识。
 
-- 可以持续强化 `fastagent/`、`fastagent_eval/`、`fastagent_trace/` 三类代码包的边界，让核心框架、评测能力和追踪能力在阅读时更容易区分。
-- 示例代码建议与对应文档互相引用，例如 `examples/` 中的可运行 Demo 可以在 `docs/` 的快速开始文档中标明入口，降低新手首次运行成本。
-- 如果后续练习材料继续增加，可以考虑将根目录中的学习入口和长文档逐步收拢到 `docs/` 或单独的 `learning/` 目录，保持根目录更聚焦于安装、贡献和项目入口。
-- `tests/` 可以按核心模块、评测模块、追踪模块继续拆分子目录，便于未来功能增多后快速定位对应测试。
+---
 
 ## 📚 文档导览
 
-| 文档 | 说明 |
-| --- | --- |
-| [AI Agent 科普指南](AI_Agent.md) | 了解智能体的核心能力、架构与常见应用，从概念到实践一文读懂。 |
-| [Harness 技术介绍及运用](docs/harness技术介绍及运用.md) | 理解调度层如何连接模型、记忆与工具。 |
-| [AI Agent 工程落地与验收清单](docs/agent-engineering-checklist.md) | 用任务契约、风险分级、评测与可观测性把 Demo 推进到可验收实现。 |
-| [FastAgent 架构说明](docs/architecture.md) | 了解 FastAgent 的核心模块、职责边界与整体协作方式。 |
-| [评测快速开始](docs/evaluation-quickstart.md) | 快速运行基础评测并理解评测结果。 |
-| [执行追踪快速开始](docs/trace-quickstart.md) | 使用执行追踪观察 Agent 的步骤、耗时与调用关系。 |
-| [工作流程规范](工作流程规范/README.md) | 通过结构化流程规划、执行和检查复杂任务。 |
+| 文档                                                        | 说明                                   |
+| --------------------------------------------------------- | ------------------------------------ |
+| [AI Agent 科普指南](AI_Agent.md)                              | 了解智能体的核心能力、基本架构与常见应用。                |
+| [Harness 技术介绍及运用](docs/harness技术介绍及运用.md)                 | 理解 Harness 调度层如何连接模型、记忆与工具。          |
+| [AI Agent 工程落地与验收清单](docs/agent-engineering-checklist.md) | 通过任务契约、风险分级、评测与可观测性推动 Agent 工程落地。    |
+| [FastAgent 架构说明](docs/architecture.md)                    | 了解 FastAgent 的核心模块、职责边界与整体协作方式。      |
+| [评测快速开始](docs/evaluation-quickstart.md)                   | 快速运行基础评测并了解评测结果。                     |
+| [执行追踪快速开始](docs/trace-quickstart.md)                      | 使用执行追踪观察 Agent 的执行步骤、耗时与调用关系。        |
+| [工作流程规范](工作流程规范/README.md)                                | 使用结构化流程规划、执行和检查复杂任务。                 |
+| [贡献指南](CONTRIBUTING.md)                                   | 了解提交 Issue、代码修改和 Pull Request 的相关规范。 |
 
-## 🧠 学习路径建议
+---
 
-1. **入门**：阅读 [AI Agent 科普指南](AI_Agent.md)，建立对智能体的整体认知。
-2. **进阶**：阅读 [Harness 技术介绍及运用](docs/harness技术介绍及运用.md)，理解调度层如何工作。
-3. **实践**：运行 `examples/hello_fastagent.py`，动手体验；通过 `PYTHON知识点与练习网站` 在线练习 Python。
-4. **落地**：参考 [AI Agent 工程落地与验收清单](docs/agent-engineering-checklist.md)，把 Demo 推进到可验收实现。
-5. **提效**：使用 [工作流程规范](工作流程规范/README.md)，用结构化流程规划、执行和检查复杂任务。
+## 🧠 推荐学习路径
 
+### 1. 入门：建立 Agent 基础认知
 
-# FastAgent
+阅读：
 
-## 项目亮点
+[AI Agent 科普指南](AI_Agent.md)
 
-- 支持多种 Agent 工作流
-- 提供示例代码
-- 包含评估和追踪功能
+了解 Agent 的核心概念、基本能力与常见应用。
 
-## 目录结构
+### 2. 运行：体验第一个 Agent
 
-- `fastagent/` 核心代码
-- `examples/` 示例
-- `docs/` 文档
-- `tests/` 测试
+运行：
 
+```bash
+python3 examples/hello_fastagent.py
+```
+
+随后尝试：
+
+```bash
+python3 examples/calculator_agent.py
+```
+
+通过实际运行理解 Agent 的基本执行流程。
+
+### 3. 进阶：理解 Agent 调度机制
+
+阅读：
+
+[Harness 技术介绍及运用](docs/harness技术介绍及运用.md)
+
+进一步理解模型、记忆、工具以及调度层之间的关系。
+
+### 4. 观察：分析 Agent 执行过程
+
+运行 AgentTracer：
+
+```bash
+python -X utf8 examples/tracer_demo.py
+```
+
+观察 Agent 每一步的执行过程与耗时。
+
+### 5. 评测：验证 Agent 效果
+
+阅读：
+
+[评测快速开始](docs/evaluation-quickstart.md)
+
+学习如何通过评测任务分析 Agent 的执行效果。
+
+### 6. 落地：进入工程实践
+
+阅读：
+
+[AI Agent 工程落地与验收清单](docs/agent-engineering-checklist.md)
+
+学习如何从 Demo 进一步推进到可测试、可评估、可验收的工程实现。
+
+---
+
+## 💡 项目结构优化建议
+
+随着项目功能持续扩展，可以考虑：
+
+* 进一步明确 `fastagent/`、`fastagent_eval/` 和 `fastagent_trace/` 的职责边界。
+* 在 `examples/` 与对应的 `docs/` 文档之间增加相互引用，降低新用户寻找示例的成本。
+* 如果学习资料继续增加，可考虑将根目录中的学习材料逐步整理到 `docs/` 或独立的 `learning/` 目录。
+* 根据核心模块、评测模块和追踪模块进一步划分 `tests/`，方便后续快速定位测试代码。
+
+---
 
 ## 🤝 参与贡献
 
-欢迎提交 Issue 或 Pull Request！提交前请先阅读[贡献指南](CONTRIBUTING.md)。
+FastAgent 欢迎社区共同完善。
 
-- 🐛 发现 Bug？提交 Issue 告诉我们吧。
-- 💡 有改进想法？欢迎提交 PR。
-- 📖 想补充文档或示例？同样欢迎。
+在开始贡献之前，请先阅读：
+
+[CONTRIBUTING.md](CONTRIBUTING.md)
+
+你可以通过以下方式参与：
+
+* 🐛 **发现 Bug**：通过 Issue 描述问题和复现方式。
+* 💡 **功能建议**：提出新的 Agent、工具或工程能力想法。
+* 📖 **完善文档**：补充教程、示例和使用说明。
+* 🧪 **增加测试**：完善单元测试和回归测试。
+* 🚀 **提交代码**：通过 Pull Request 参与项目开发。
+
+---
 
 ## 📄 许可证
 
@@ -156,106 +279,4 @@ FastAgent/
 
 ---
 
-**FastAgent —— 助力每一个梦想，一起把 AI Agent 学明白、用起来。**
-
-```
-## 🚀 快速开始
-
-### 1. 克隆项目
-
-```bash
-git clone https://github.com/limouren2000/FastAgent.git
-cd FastAgent
-```
-
-### 2. 安装依赖
-
-建议使用 Python 虚拟环境：
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 3. 运行第一个 FastAgent 示例
-
-```
-python3 examples/hello_fastagent.py
-```
-
-预期输出：
-
-```
-Hello, FastAgent! Welcome to FastAgent.
-```
-
-### 4. 尝试 Calculator Agent
-
-运行一个更完整的 Agent 示例：
-
-```
-python3 examples/calculator_agent.py
-```
-
-通过这个示例可以进一步了解 Agent 的基本调用流程。
-
-### 5. 运行测试
-
-在修改代码或提交 Pull Request 前，可以运行：
-
-```
-python3 -m pytest
-```
-
-确保已有功能能够正常工作。
-
-### 6. 尝试执行追踪
-
-FastAgent 提供了轻量级的 AgentTracer，可以查看 Agent 执行过程中的步骤和耗时：
-
-```
-python -X utf8 examples/tracer_demo.py
-```
-
-建议第一次接触项目时按照：
-
-```
-Hello FastAgent → Calculator Agent → AgentTracer
-```
-
-的顺序运行示例，再继续阅读项目中的其他技术文档。
-
-```
-注意 Markdown 里有嵌套代码块，你在实际编辑时正常写即可。
-
-这个改动的好处是：**不是瞎加文字，而是在整理现有 README 的新手使用流程。**
-
----
-
-## 4. 看看你改了什么
-
-改完保存：
-
-```bash
-git status
-```
-
-然后：
-
-```
-git diff README.md
-```
-
-你应该能看到类似：
-
-```
-+ ### 1. 克隆项目
-+
-+ git clone ...
-+
-+ ### 2. 安装依赖
-...
-```
-
-确认没有误删内容。
+**FastAgent —— 助力每一个梦想，一起把 AI Agent 学明白、用起来。 🚀**
