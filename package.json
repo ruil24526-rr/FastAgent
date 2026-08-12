@@ -1,0 +1,11 @@
+{
+  "name": "yyabroad",
+  "private": true,
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev": "pnpm --filter @yyabroad/web dev",
+    "build": "pnpm --filter @yyabroad/web build",
+    "lint": "pnpm --filter @yyabroad/web lint",
+    "test": "pnpm --filter @yyabroad/web test"
+  }
+}
